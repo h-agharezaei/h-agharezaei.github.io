@@ -43,6 +43,37 @@ Keep three threats separate:
 
 Those are not the same problem. Faster research or better analysis does not mean a practical quantum computer already exists.
 
+## Public-key algorithms most exposed to quantum computing
+
+If a large, reliable quantum computer is built, Shor's algorithm targets the problems that underpin several common public-key cryptography families: integer factorization and discrete logarithms. That is why the algorithms in this table carry greater long-term concern:
+
+| Algorithm or family | Common use | Effect of Shor if a sufficiently capable quantum computer exists |
+|---|---|---|
+| RSA-2048 / RSA-3072 | Signatures and some encryption or key-exchange uses | Threatens the integer-factorization assumption |
+| ECC | Family of signature and key-agreement schemes | Threatens the elliptic-curve discrete-logarithm problem |
+| ECDSA | Digital signatures | Vulnerable to Shor |
+| ECDH | Key agreement | Vulnerable to Shor |
+| Ed25519 | Elliptic-curve digital signatures | Vulnerable to Shor |
+| DH / DHE | Key agreement over finite groups | Vulnerable to Shor |
+| DSA | Digital signatures | Vulnerable to Shor |
+
+This table does not mean these algorithms have been practically broken today. Such an attack requires a scalable quantum computer with sufficient capability and reliability. Also, TLS is not one algorithm: RSA's role depends on the protocol version and configuration. For example, TLS 1.3 does not support RSA key exchange, although RSA signatures can still be used to authenticate certificates.
+
+The public report about the companies' warning also does not identify a specific algorithm directly affected by AI companies' findings. This table is therefore not a list of algorithms those findings have broken; it summarizes their theoretical exposure to quantum computing.
+
+## Symmetric cryptography and hashes: a different threat
+
+Quantum computing affects {{< term "aes" "AES" >}} and symmetric ciphers differently from RSA and ECC. {{< term "grover-algorithm" "Grover's algorithm" >}} speeds up unstructured search in an idealized model. That reduces the security margin of a symmetric key, but it is not the same as directly breaking the mathematical assumptions behind RSA or ECC. In the table, a “query” means one evaluation of the function that checks a candidate; it is not elapsed attack time or the number of attempts on a classical computer.
+
+| Algorithm | Use | Quantum note |
+|---|---|---|
+| AES-128 | Symmetric encryption with a 128-bit key | Idealized Grover search needs about 2⁶⁴ quantum queries, reducing its security margin |
+| AES-256 | Symmetric encryption with a 256-bit key | About 2¹²⁸ quantum queries in the same model, giving it more margin |
+| {{< term "chacha20" "ChaCha20" >}} | Symmetric encryption with a 256-bit key | Not targeted by Shor; key search is also affected by Grover's speedup |
+| {{< term "sha-256" "SHA-256" >}} / {{< term "sha-3" "SHA3-256" >}} | 256-bit-output hash function | Shor does not directly apply; quantum preimage and collision search change the generic security margin |
+
+For hashes, output length matters. SHA-256 and SHA3-256 both produce 256-bit digests; SHA-3 is not inherently more resistant to generic quantum attacks than SHA-256 just because of its name or different construction. If more margin is needed, longer-output variants such as SHA-384 or SHA-512 and SHA3-384 or SHA3-512 can be evaluated against the protocol's requirements and support.
+
 ## Post-quantum cryptography
 
 {{< term "post-quantum-cryptography" "Post-quantum cryptography" >}} is the family of algorithms designed to resist known attacks by both classical and quantum computers. In August 2024, the US National Institute of Standards and Technology (NIST) approved three standards:
@@ -112,6 +143,12 @@ The most useful response works at two levels. First, remove today's implementati
 - [FIPS 203: ML-KEM](https://csrc.nist.gov/pubs/fips/203/final)
 - [FIPS 204: ML-DSA](https://csrc.nist.gov/pubs/fips/204/final)
 - [FIPS 205: SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final)
+- [NIST IR 8105: Report on Post-Quantum Cryptography](https://csrc.nist.gov/pubs/ir/8105/final)
+- [NIST FIPS 197: Advanced Encryption Standard](https://csrc.nist.gov/pubs/fips/197/final)
+- [NIST FIPS 180-4: Secure Hash Standard](https://csrc.nist.gov/pubs/fips/180-4/upd1/final)
+- [NIST FIPS 202: SHA-3 Standard](https://csrc.nist.gov/pubs/fips/202/final)
+- [RFC 8439: ChaCha20 and Poly1305](https://www.rfc-editor.org/rfc/rfc8439)
+- [RFC 8446: TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446)
 
 ## What's next
 

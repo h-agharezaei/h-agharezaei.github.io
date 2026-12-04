@@ -1,5 +1,5 @@
 +++
-date = '2026-12-20T10:00:00+03:30'
+date = '2026-12-04T10:00:00+03:30'
 draft = false
 title = 'Eight tech giants warn: prepare for post-quantum cryptography'
 description = 'A clear engineering review of the eight-company encryption warning: the real quantum threat, NIST standards and practical migration steps.'

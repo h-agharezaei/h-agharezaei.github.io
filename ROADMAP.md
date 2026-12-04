@@ -56,7 +56,7 @@
 | 26 | 2026-12-14 | 1405/09/23 | G14 | `go-mini-project-url-shortener` | Go | مقدماتی | ✍️ |
 | 27 | 2026-12-16 | 1405/09/25 | A5 | `go-graceful-shutdown-workers` | NATS | میانی | ✍️ |
 | 28 | 2026-12-18 | 1405/09/27 | GA1 | `go-project-layout-clean-architecture` | Go | پیشرفته | ✍️ |
-| 29 | 2026-12-20 | 1405/09/29 | X6 | `security-advisory-2` | آزاد | - | ✍️ |
+| 29 | 2026-12-04 | 1405/09/13 | X6 | `security-advisory-2` | آزاد | - | ✍️ |
 | 30 | 2026-12-22 | 1405/10/01 | R10 | `rust-lifetimes` | Rust | مقدماتی | ✍️ |
 | 31 | 2026-12-24 | 1405/10/03 | R11 | `rust-closures-iterators` | Rust | مقدماتی | ✍️ |
 | 32 | 2026-12-26 | 1405/10/05 | X1 | `go-vs-rust-when-to-use` | Go + Rust | میانی | ✍️ |
